@@ -48,14 +48,38 @@
   }
   const centerOf = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
-  /* ---------- Envelope intro ---------- */
+  /* ---------- Envelope intro: shake your phone to open ---------- */
   const intro = $('#intro');
   const envelope = $('#envelope');
   const seal = $('#seal');
+  const hint = $('#intro-hint');
   const heroTitle = $('#hero-title');
-  function onIntroKey(e) { if (e.key === 'Escape') closeIntro(false); }
-  function closeIntro(animated) {
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const hasMotion = 'DeviceMotionEvent' in window;
+  const needsPermission = hasMotion && typeof DeviceMotionEvent.requestPermission === 'function';
+  let opened = false, listening = false, permissionAsked = false, gotMotion = false;
+  let energy = 0, lastMag = null, lastT = 0;
+
+  function setHint(text, state) {
+    hint.textContent = text;
+    if (state) hint.dataset.state = state; else delete hint.dataset.state;
+  }
+  function stopListening() {
+    if (!listening) return;
+    window.removeEventListener('devicemotion', onMotion);
+    listening = false;
+  }
+  function onIntroKey(e) {
+    if (e.key === 'Escape') openInvite(false);
+    if (e.key === 'Tab') { e.preventDefault(); seal.focus(); }
+  }
+  function openInvite(animated) {
+    if (opened) return;
+    opened = true;
+    stopListening();
     store.set('noel-opened', '1', 'session');
+    envelope.style.transform = '';
+    seal.style.setProperty('--p', '1');
     const finish = () => {
       intro.hidden = true;
       document.body.classList.remove('is-locked');
@@ -63,25 +87,65 @@
       document.removeEventListener('keydown', onIntroKey);
     };
     if (!animated || reducedMotion()) { finish(); return; }
+    if (navigator.vibrate) { try { navigator.vibrate(40); } catch { /* ignore */ } }
     envelope.classList.add('is-open');
+    setHint('Ho ho ho!');
     sparkle(...centerOf(seal), 14);
     setTimeout(() => intro.classList.add('is-leaving'), 1900);
     setTimeout(finish, 2600);
   }
+  function onMotion(e) {
+    const a = e.accelerationIncludingGravity || e.acceleration;
+    if (!a || a.x == null) return;
+    gotMotion = true;
+    const now = performance.now();
+    const dt = lastT ? Math.min(.1, (now - lastT) / 1000) : 0;
+    lastT = now;
+    const mag = Math.hypot(a.x, a.y, a.z || 0);
+    energy = Math.max(0, energy - dt * .45);
+    if (lastMag !== null) {
+      const jerk = Math.abs(mag - lastMag);
+      if (jerk > 4) energy = Math.min(1, energy + Math.min(.03, (jerk - 4) * .008));
+    }
+    lastMag = mag;
+    seal.style.setProperty('--p', energy.toFixed(3));
+    if (!reducedMotion()) {
+      const r = (Math.random() - .5) * 10 * energy;
+      const x = (Math.random() - .5) * 14 * energy;
+      envelope.style.transform = 'translateX(' + x.toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg)';
+    }
+    if (energy > .2) setHint('Keep shaking!', 'shake');
+    if (energy >= 1) openInvite(true);
+  }
+  function startListening() {
+    window.addEventListener('devicemotion', onMotion);
+    listening = true;
+    setHint('Shake your phone to open', 'shake');
+    setTimeout(() => { if (!gotMotion && !opened) setHint('Tap the seal to open'); }, 2500);
+  }
+  function onSeal() {
+    if (needsPermission && coarse && !permissionAsked && !reducedMotion()) {
+      permissionAsked = true;
+      DeviceMotionEvent.requestPermission()
+        .then((state) => { if (state === 'granted') startListening(); else openInvite(true); })
+        .catch(() => openInvite(true));
+      return;
+    }
+    openInvite(true);
+  }
+
   if (!store.get('noel-opened', 'session')) {
     intro.hidden = false;
     document.body.classList.add('is-locked');
     seal.focus({ preventScroll: true });
-    seal.addEventListener('click', () => closeIntro(true), { once: true });
-    $('#intro-skip').addEventListener('click', () => closeIntro(false));
+    if (coarse && hasMotion && !reducedMotion()) {
+      if (needsPermission) setHint('Tap the seal, then shake your phone');
+      else startListening();
+    } else {
+      setHint(coarse ? 'Tap the seal to open' : 'Click the seal to open');
+    }
+    seal.addEventListener('click', onSeal);
     document.addEventListener('keydown', onIntroKey);
-    intro.addEventListener('keydown', (e) => {
-      if (e.key !== 'Tab') return;
-      const f = [seal, $('#intro-skip')];
-      const i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[1].focus(); }
-      else if (!e.shiftKey && i === 1) { e.preventDefault(); f[0].focus(); }
-    });
   }
 
   /* ---------- Countdown ---------- */
@@ -171,14 +235,6 @@
   }
   buildIcicles();
 
-  /* ---------- Ornaments ---------- */
-  $$('.ornament').forEach((o) => {
-    const swing = () => { if (reducedMotion()) return; o.classList.remove('is-swinging'); void o.offsetWidth; o.classList.add('is-swinging'); };
-    o.addEventListener('click', swing);
-    o.addEventListener('mouseenter', swing);
-    o.addEventListener('animationend', (e) => { if (e.animationName === 'swing') o.classList.remove('is-swinging'); });
-  });
-
   /* ---------- Snow ---------- */
   const canvas = $('#snow');
   const toggle = $('#snow-toggle');
@@ -235,18 +291,7 @@
   buildLights();
   const saved = store.get('noel-snow');
   setSnow(saved ? saved === 'on' : !reducedMotion(), false);
-  toggle.addEventListener('click', () => { setSnow(!snowOn, true); toast(snowOn ? 'Let it snow ❄️' : 'Snow paused. The weather app is jealous.'); });
-
-  /* ---------- Scroll reveal ---------- */
-  const reveals = $$('.reveal');
-  if ('IntersectionObserver' in window && !reducedMotion()) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
-  }
+  toggle.addEventListener('click', () => { setSnow(!snowOn, true); toast(snowOn ? 'Let it snow.' : 'Snow paused. The weather app is jealous.'); });
 
   /* ---------- Cracker ---------- */
   const ideas = [
@@ -337,7 +382,7 @@
     a.href = url; a.download = 'noel-dinner-2026.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    toast('Calendar file downloaded. See you there! 🎄');
+    toast('Calendar file downloaded. See you there!');
   });
 
   /* ---------- Share ---------- */
@@ -354,20 +399,6 @@
   heroTitle.addEventListener('click', (e) => sparkle(e.clientX, e.clientY, 10));
   $$('.btn').forEach((b) => b.addEventListener('click', (e) => { if (e.clientX || e.clientY) sparkle(e.clientX, e.clientY, 6); }));
 
-
-  /* ---------- Hero parallax ---------- */
-  const depthEls = $('.hero [data-depth]');
-  if (depthEls.length && !reducedMotion()) {
-    let ticking = false;
-    const apply = () => {
-      ticking = false;
-      const y = window.scrollY;
-      if (y > window.innerHeight * 1.3) return;
-      for (const el of depthEls) el.style.translate = '0 ' + (y * Number(el.dataset.depth)).toFixed(1) + 'px';
-    };
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }, { passive: true });
-    apply();
-  }
 
   /* =========================================================
      SANTA'S PRESENT RUSH

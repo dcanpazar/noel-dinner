@@ -6,10 +6,10 @@ Plain HTML, CSS and JavaScript. No build step, no backend and no paid services.
 
 ## Features
 
-- Wax-sealed envelope intro (once per browser session, skippable, and Esc closes it)
-- Hero with a real Christmas tree photo standing in front of the title, a blurred foreground bauble, glass cards and a subtle scroll parallax
+- Shake-to-open envelope: on phones, shaking fills the wax seal and opens the invitation. iPhones (and other phones that ask for motion permission) need one tap first. Tapping or clicking the seal always works as a fallback, and Esc skips it.
+- Hero with a real Christmas tree photo standing in front of the title and a real glass bauble hanging from the string lights
 - Live countdown to 25 Dec 2026, 21:00 CET
-- Christmas Food Challenge with a real gingerbread house, judging sheet, a cracker-pull idea generator and a mystery present that never reveals the prize
+- Christmas Food Challenge with a real gingerbread house, the judging criteria, a cracker-pull idea generator and a mystery present that never reveals the prize
 - **Santa's Present Rush**: a 30-second canvas mini-game. Catch gifts (+1), cookies (+2) and stars (+3), and dodge coal (−3). Your best score is kept in the browser.
 - Secret Santa, Drinks and Save-the-date sections
 - Add to calendar (a Google Calendar link and a downloadable `.ics` file)
@@ -36,7 +36,7 @@ All paths are relative, so the site works at `https://<user>.github.io/noel-dinn
 
 The photos are cut-outs from [Pixabay](https://pixabay.com), used under the [Pixabay Content License](https://pixabay.com/service/license-summary/), which requires no attribution:
 
-- Christmas tree with red star: pixabay.com/photos/christmas-tree-christmas-1085566
+- Christmas tree with red star (kept in the repo, not used on the page): pixabay.com/photos/christmas-tree-christmas-1085566
 - Christmas tree with gold and white baubles: pixabay.com/photos/christmas-christmas-tree-3841937
 - Gingerbread house: pixabay.com/photos/gingerbread-house-marzipan-figures-3011148
 - Santa Claus figure: pixabay.com/photos/santa-claus-nicholas-santa-clauses-1031820
