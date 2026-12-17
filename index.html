@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Yellowtail&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -244,39 +244,36 @@
         </svg>
         <div class="lights" id="lights" aria-hidden="true"></div>
         <div class="hero__baubles" aria-hidden="true">
-          <div class="hang hang--1"><span class="hang__string"></span><svg viewBox="0 0 60 74"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-gold)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
-          <div class="hang hang--2"><span class="hang__string"></span><svg viewBox="0 0 60 74"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-green)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
-          <div class="hang hang--5"><span class="hang__string"></span><svg viewBox="0 0 60 74"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-red)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
-          <div class="hang hang--3"><span class="hang__string"></span><svg viewBox="0 0 60 74"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-red)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
-          <div class="hang hang--4"><span class="hang__string"></span><img src="assets/photos/bauble.webp" width="921" height="1180" alt="" decoding="async"></div>
+          <div class="hang hang--1"><span class="hang__string"></span><svg viewBox="0 0 60 74" width="36" height="44"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-gold)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
+          <div class="hang hang--2"><span class="hang__string"></span><svg viewBox="0 0 60 74" width="36" height="44"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-green)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
+          <div class="hang hang--4"><span class="hang__string"></span><img src="assets/photos/bauble.webp" width="60" height="77" alt="" decoding="async"></div>
         </div>
 
-        <h1 class="hero__title" id="hero-title" tabindex="-1">
-          <span class="hero__lead">You're invited to our</span>
-          <span class="hero__script">Christmas</span>
-          <span class="hero__dinner">dinner <span class="hero__year">2026</span></span>
-        </h1>
+        <img class="hero__tree" src="assets/photos/tree-gold.webp" width="546" height="1126" alt="" fetchpriority="high" decoding="async">
+        <svg class="hero__gift" width="80" height="87" aria-hidden="true"><use href="#i-gift"/></svg>
 
-        <div class="hero__when">
-          <p class="hero__date"><time datetime="2026-12-25T21:00+01:00">Friday 25 December, <span class="nowrap">from 9 PM</span></time></p>
-          <div class="countdown" id="countdown" role="timer" aria-label="Countdown to the Christmas dinner">
-            <span class="countdown__part"><span class="countdown__num" data-unit="days">00</span><span class="countdown__label">days</span></span>
-            <span class="countdown__part"><span class="countdown__num" data-unit="hours">00</span><span class="countdown__label">hrs</span></span>
-            <span class="countdown__part"><span class="countdown__num" data-unit="minutes">00</span><span class="countdown__label">min</span></span>
-            <span class="countdown__part"><span class="countdown__num" data-unit="seconds">00</span><span class="countdown__label">sec</span></span>
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title" tabindex="-1">
+            <span class="hero__lead">You're invited to our</span>
+            <span class="hero__script">Christmas</span>
+            <span class="hero__caps">Dinner<span class="hero__year">2026</span></span>
+          </h1>
+
+          <div class="hero__when">
+            <p class="hero__date"><time datetime="2026-12-25T21:00+01:00">Friday 25 December, <span class="nowrap">from 9 PM</span></time></p>
+            <div class="countdown" id="countdown" role="timer" aria-label="Countdown to the Christmas dinner">
+              <span class="countdown__part"><span class="countdown__num" data-unit="days">00</span><span class="countdown__label">days</span></span>
+              <span class="countdown__part"><span class="countdown__num" data-unit="hours">00</span><span class="countdown__label">hrs</span></span>
+              <span class="countdown__part"><span class="countdown__num" data-unit="minutes">00</span><span class="countdown__label">min</span></span>
+              <span class="countdown__part"><span class="countdown__num" data-unit="seconds">00</span><span class="countdown__label">sec</span></span>
+            </div>
+            <p class="countdown__message" id="countdown-message" aria-live="polite"></p>
           </div>
-          <p class="countdown__message" id="countdown-message" aria-live="polite"></p>
-        </div>
 
-        <div class="hero__tree-wrap">
-          <img class="hero__tree" src="assets/photos/tree-gold.webp" width="546" height="1126" alt="" fetchpriority="high" decoding="async">
-          <svg class="hero__gift" aria-hidden="true"><use href="#i-gift"/></svg>
-          <svg class="hero__candy" aria-hidden="true"><use href="#i-candy"/></svg>
-        </div>
-
-        <div class="hero__after">
-          <p class="hero__subtitle">Good food. Great company. <em>A little friendly competition.</em></p>
-          <a class="btn btn--white" href="#save-the-date">Add to calendar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="hero__after">
+            <p class="hero__subtitle">Good food. Great company. <em>A little friendly competition.</em></p>
+            <a class="btn btn--white" href="#save-the-date">Add to calendar <svg aria-hidden="true" width="18" height="18"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
 
         <svg class="hero__snow" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
@@ -522,6 +519,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
