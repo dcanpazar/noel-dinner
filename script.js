@@ -237,7 +237,6 @@
 
   /* ---------- Snow ---------- */
   const canvas = $('#snow');
-  const toggle = $('#snow-toggle');
   const ctx = canvas.getContext('2d');
   let flakes = [];
   let snowOn = false;
@@ -260,8 +259,8 @@
   function frame(t) {
     const dt = Math.min(48, t - (last || t)) / 16.67; last = t;
     ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = .8;
-    ctx.strokeStyle = 'rgba(170, 180, 205, .55)';
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(140, 158, 192, .55)';
     for (const f of flakes) {
       f.phase += .012 * dt;
       f.y += f.vy * dt;
@@ -272,26 +271,21 @@
       ctx.fillStyle = `rgba(255,255,255,${f.o})`;
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
-      if (f.r > 1.6) ctx.stroke();
+      ctx.stroke();
     }
     rafId = requestAnimationFrame(frame);
   }
   const startSnow = () => { if (rafId == null && !document.hidden) { last = 0; rafId = requestAnimationFrame(frame); } };
   const stopSnow = () => { if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; } };
-  function setSnow(on, persist) {
+  function setSnow(on) {
     snowOn = on;
     canvas.classList.toggle('is-off', !on);
-    toggle.setAttribute('aria-pressed', String(on));
-    $('.snow-toggle__label', toggle).textContent = on ? 'Snow on' : 'Snow off';
-    toggle.setAttribute('aria-label', on ? 'Turn snowfall off' : 'Turn snowfall on');
-    if (on) startSnow(); else setTimeout(() => { if (!snowOn) { stopSnow(); ctx.clearRect(0, 0, W, H); } }, 650);
-    if (persist) store.set('noel-snow', on ? 'on' : 'off');
+    if (on) startSnow(); else { stopSnow(); ctx.clearRect(0, 0, W, H); }
   }
   sizeSnow();
   buildLights();
-  const saved = store.get('noel-snow');
-  setSnow(saved ? saved === 'on' : !reducedMotion(), false);
-  toggle.addEventListener('click', () => { setSnow(!snowOn, true); toast(snowOn ? 'Let it snow.' : 'Snow paused. The weather app is jealous.'); });
+  // Snow is always on, except for people who asked their device to reduce motion.
+  setSnow(!reducedMotion());
 
   /* ---------- Cracker ---------- */
   const ideas = [
