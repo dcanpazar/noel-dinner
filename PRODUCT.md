@@ -42,7 +42,7 @@ A personal, playful invitation for one specific evening with one specific group 
   - Cracker-pull dish-idea generator
   - Santa's Present Rush: a 30-second catch-the-presents game with a best score stored in the browser
 - Requested by the user: the opening should require guests to shake their phone to open the invitation (with a fallback for devices without motion sensors or permission).
-- Food Challenge rules: bring one homemade or prepared Christmas-themed dish (sweet, savoury or in between). Judging covers creativity, visual presentation and taste. Creativity and presentation matter most, and taste earns bonus points. The highest score wins a mystery Christmas present.
+- Food Challenge rules: taking part is not optional, because the dishes are the dinner. Bring one homemade or prepared Christmas-themed dish (sweet, savoury or in between). Judging covers creativity, visual presentation and taste. Creativity and presentation matter most, and taste earns bonus points. The highest score wins a mystery Christmas present.
 - Drinks: Glühwein and some other drinks at the hosts' place. Guests bring their favourite drinks. The copy must include "More drinks, more fun!"
 - The footer line must read "Merry Christmas, you filthy animals!"
 - Respect reduced-motion preferences, and keep the site accessible and fast on phones.
@@ -51,7 +51,8 @@ A personal, playful invitation for one specific evening with one specific group 
 
 ## Brand Commitments
 
-- Name: "Noel Dinner 2026". Hero subtitle: "Good food. Great company. A little friendly competition."
+- Site name: "Noel Dinner 2026". Hero headline: "You're invited to our Christmas dinner 2026", with "Christmas" as the big centrepiece. Hero subtitle: "Good food. Great company. A little friendly competition."
+- Hero order on phones: headline, then date and countdown, then a large real tree that continues below the first screen.
 - The visual approach must keep mixing real photographs (cut-outs) with generated 3D elements.
 - The tone is warm, festive and slightly cheeky.
 

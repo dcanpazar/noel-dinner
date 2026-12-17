@@ -243,35 +243,23 @@
           </g>
         </svg>
         <div class="lights" id="lights" aria-hidden="true"></div>
-        <div class="hero__bauble" aria-hidden="true">
-          <span class="hero__bauble-string"></span>
-          <img src="assets/photos/bauble.webp" width="921" height="1180" alt="" decoding="async">
+        <div class="hero__baubles" aria-hidden="true">
+          <div class="hang hang--1"><span class="hang__string"></span><svg viewBox="0 0 60 74"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-gold)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
+          <div class="hang hang--2"><span class="hang__string"></span><svg viewBox="0 0 60 74"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-green)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
+          <div class="hang hang--5"><span class="hang__string"></span><svg viewBox="0 0 60 74"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-red)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
+          <div class="hang hang--3"><span class="hang__string"></span><svg viewBox="0 0 60 74"><rect x="22" y="0" width="16" height="10" rx="3" fill="url(#g-gold)"/><circle cx="30" cy="42" r="29" fill="url(#g-bauble-red)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 20 31)"/><circle cx="16" cy="40" r="2" fill="#fff" opacity=".5"/></svg></div>
+          <div class="hang hang--4"><span class="hang__string"></span><img src="assets/photos/bauble.webp" width="921" height="1180" alt="" decoding="async"></div>
         </div>
-
-        <nav class="topbar" aria-label="Sections">
-          <a class="topbar__logo" href="#top">Noel Dinner</a>
-          <div class="topbar__links">
-            <a href="#challenge">Food challenge</a>
-            <a href="#game">Santa game</a>
-            <a href="#secret-santa">Secret Santa</a>
-          </div>
-        </nav>
 
         <h1 class="hero__title" id="hero-title" tabindex="-1">
           <span class="hero__lead">You're invited to our</span>
-          <span class="hero__script">Noel Dinner <span class="hero__year">2026</span></span>
+          <span class="hero__script">Christmas</span>
+          <span class="hero__dinner">dinner <span class="hero__year">2026</span></span>
         </h1>
 
-        <img class="hero__tree" src="assets/photos/tree-gold.webp" width="546" height="1126" alt="" fetchpriority="high" decoding="async">
-
-        <div class="hero__left">
-          <p class="hero__subtitle">Good food. Great company. <em>A little friendly competition.</em></p>
-          <a class="btn btn--white" href="#save-the-date">Add to calendar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-
-        <div class="hero__right">
-          <p class="hero__when"><time datetime="2026-12-25T21:00+01:00">Friday 25 December <br><span class="nowrap">from 9 PM</span></time></p>
-          <div class="countdown" id="countdown" role="timer" aria-label="Countdown to Noel Dinner">
+        <div class="hero__when">
+          <p class="hero__date"><time datetime="2026-12-25T21:00+01:00">Friday 25 December, <span class="nowrap">from 9 PM</span></time></p>
+          <div class="countdown" id="countdown" role="timer" aria-label="Countdown to the Christmas dinner">
             <span class="countdown__part"><span class="countdown__num" data-unit="days">00</span><span class="countdown__label">days</span></span>
             <span class="countdown__part"><span class="countdown__num" data-unit="hours">00</span><span class="countdown__label">hrs</span></span>
             <span class="countdown__part"><span class="countdown__num" data-unit="minutes">00</span><span class="countdown__label">min</span></span>
@@ -280,8 +268,17 @@
           <p class="countdown__message" id="countdown-message" aria-live="polite"></p>
         </div>
 
-        <svg class="hero__gift" aria-hidden="true"><use href="#i-gift"/></svg>
-        <svg class="hero__candy" aria-hidden="true"><use href="#i-candy"/></svg>
+        <div class="hero__tree-wrap">
+          <img class="hero__tree" src="assets/photos/tree-gold.webp" width="546" height="1126" alt="" fetchpriority="high" decoding="async">
+          <svg class="hero__gift" aria-hidden="true"><use href="#i-gift"/></svg>
+          <svg class="hero__candy" aria-hidden="true"><use href="#i-candy"/></svg>
+        </div>
+
+        <div class="hero__after">
+          <p class="hero__subtitle">Good food. Great company. <em>A little friendly competition.</em></p>
+          <a class="btn btn--white" href="#save-the-date">Add to calendar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
         <svg class="hero__snow" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 80 V40 C120 10 240 56 380 34 C520 12 640 58 800 36 C940 16 1060 50 1200 30 V80Z" fill="#fff"/>
         </svg>
@@ -293,7 +290,7 @@
       <div class="container invite__grid">
         <h2 class="section-title invite__title" id="invited-title">You're invited</h2>
         <div class="invite__letter">
-          <p class="lead">Ho ho ho, dearest friends! This year we're celebrating Christmas together at our place, with a long table, warm lights, far too much food and the very best people we know. That means you.</p>
+          <p class="lead">Ho ho ho, dearest friends! This year we're celebrating Christmas together at our place, as you know, with a long table and hopefully far too much food and the very best people we know. That means you.</p>
           <p>Roll in whenever suits you once the doors open. Being punctual is optional. Being festive is compulsory.</p>
           <p><span class="script invite__ps">P.S.</span> Batu is working that evening and will join us a little later, so please save Batu a plate (and a Glühwein).</p>
           <p class="script invite__sign">With love &amp; Glühwein,<br>Can &amp; Vatsal</p>
@@ -310,7 +307,7 @@
       <div class="container">
         <header class="challenge__head">
           <h2 class="section-title" id="challenge-title">The Christmas <em>Food Challenge</em></h2>
-          <p class="section-intro">Everyone brings <strong>one homemade or prepared dish</strong> with one rule: it has to be <span class="nowrap">Christmas-themed.</span> Sweet, savoury or somewhere gloriously in between. Get as creative as you can.</p>
+          <p class="section-intro">This one isn't optional: we need things to eat, so everyone brings <strong>one homemade or prepared dish</strong>. The only rule: it has to be <span class="nowrap">Christmas-themed.</span> Sweet, savoury or somewhere gloriously in between. Get as creative as you can.</p>
         </header>
 
         <div class="feature">
@@ -507,11 +504,11 @@
   <!-- ============ CLOSE ============ -->
   <footer class="finale" id="save-the-date" aria-labelledby="finale-title">
     <svg class="finale__pines" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#b81d24"><use href="#i-pine" x="0" y="40" width="80" height="160"/><use href="#i-pine" x="60" y="80" width="60" height="120"/><use href="#i-pine" x="1080" y="30" width="90" height="170"/><use href="#i-pine" x="1140" y="90" width="60" height="110"/></g></svg>
-    <h2 class="sr-only" id="finale-title">Save the date</h2>
+    <h2 class="finale__title" id="finale-title">Add it to your calendar</h2>
     <div class="finale__actions">
-      <a class="btn btn--white" id="gcal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
-      <button class="btn btn--white" id="ics" type="button">Add to Apple or Outlook</button>
-      <button class="btn btn--ghost" id="share" type="button">Share the invitation</button>
+      <a class="btn btn--white" id="gcal" href="#" target="_blank" rel="noopener"><svg class="btn__logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#4285F4"/><rect x="5" y="5" width="14" height="14" rx="1.5" fill="#fff"/><path d="M2 16h3v3h-1a2 2 0 0 1 -2 -2z" fill="#34A853"/><path d="M16 2h2a4 4 0 0 1 4 4v1h-3v-2h-3z" fill="#FBBC04"/><path d="M22 16l-6 6v-3a3 3 0 0 1 3 -3z" fill="#EA4335"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="8" fill="#4285F4">31</text></svg>Google Calendar</a>
+      <button class="btn btn--white" id="ics" type="button"><span class="btn__logos"><svg class="btn__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg class="btn__logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="13" height="16" rx="2" fill="#28A8EA"/><path d="M9 9l6.5 4L22 9v9a2 2 0 0 1 -2 2h-11z" fill="#0364B8"/><rect x="2" y="6" width="12" height="12" rx="2" fill="#0F6CBD"/><ellipse cx="8" cy="12" rx="3" ry="3.4" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>Apple or Outlook</button>
+      <button class="btn btn--ghost" id="share" type="button"><svg class="btn__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share the invitation</button>
     </div>
     <p class="finale__fine">Calendar times are in Berlin time.</p>
     <p class="finale__line script">Merry Christmas, you filthy animals!</p>
